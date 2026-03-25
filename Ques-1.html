@@ -1,0 +1,27 @@
+<html ng-app="myApp">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="myCtrl">
+    <div class="container">
+        <h2>Greeting</h2>
+        <h3>{{ msg }}</h3>
+        <h2>Interactive Counter</h2>
+        <h3>Count = {{ count }}</h3>
+        <button ng-click="add()">Counter</button>
+    </div>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myCtrl", function($scope) {
+            $scope.msg = "Hello Lab 219,this is 2023000568";
+
+            $scope.count = 0;
+            $scope.add = function() {
+                $scope.count = $scope.count + 1;
+            };
+        });
+    </script>
+</body>
+</html>

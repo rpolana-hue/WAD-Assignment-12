@@ -1,0 +1,36 @@
+<html ng-app="myApp">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+    <div class="form-section">
+        <label>Enter Name: </label>
+        <input type="text" ng-model="name">
+        <h3>Hello {{ name }}</h3>
+    </div>
+    <div class="form-section">
+        <form name="f" novalidate>
+            <label>Enter Email: </label>
+            <input type="text" 
+                   name="e" 
+                   ng-model="email" 
+                   required 
+                   ng-pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/">
+            <p class="error-text" ng-show="f.e.$dirty && f.e.$invalid">
+                Please enter a valid email address.
+            </p>
+        </form>
+        <h3>Your Email: {{ email }}</h3>
+    </div>
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myCtrl", function($scope) {
+            $scope.name = "";  
+            $scope.email = "";
+        });
+    </script>
+</body>
+</html>
